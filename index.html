@@ -545,6 +545,24 @@
       .form-grid { grid-template-columns: 1fr; }
       .modal { padding: 1.75rem 1.25rem; }
     }
+
+    /* ── LANG SWITCHER ── */
+    .lang-switcher { display: flex; gap: 2px; background: rgba(255,255,255,0.05); border-radius: 8px; padding: 3px; }
+    .lang-btn { background: transparent; border: none; color: rgba(255,255,255,0.5); padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: background 0.2s, color 0.2s; font-family: inherit; }
+    .lang-btn.active { background: rgba(255,255,255,0.14); color: #fff; }
+
+    /* ── RTL ── */
+    [dir="rtl"] body { font-family: 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif; }
+    [dir="rtl"] .steps::before { left: auto; right: 28px; }
+    [dir="rtl"] .step { flex-direction: row-reverse; }
+    [dir="rtl"] .step-content { text-align: right; }
+    [dir="rtl"] .hero-inner { direction: rtl; }
+    [dir="rtl"] h2, [dir="rtl"] .section-sub, [dir="rtl"] .section-tag { text-align: right; }
+    [dir="rtl"] .pricing-box { flex-direction: row-reverse; }
+    [dir="rtl"] .modal-header { flex-direction: row-reverse; }
+    [dir="rtl"] .f-group { text-align: right; }
+    [dir="rtl"] .modal-actions { flex-direction: row-reverse; }
+    [dir="rtl"] .calc-field select { background-position: left 0.75rem center; padding-right: 0.85rem; padding-left: 2rem; }
   </style>
 </head>
 <body>
@@ -584,11 +602,16 @@
     </svg>
   </div>
   <div class="nav-actions">
-    <a href="https://wa.me/15147096099" target="_blank" rel="noopener" class="cta-wa">
+    <div class="lang-switcher">
+      <button onclick="setLang('fr')" data-lang="fr" class="lang-btn">FR</button>
+      <button onclick="setLang('en')" data-lang="en" class="lang-btn">EN</button>
+      <button onclick="setLang('ar')" data-lang="ar" class="lang-btn">عربي</button>
+    </div>
+    <a href="https://wa.me/15147096099" data-i18n-wa="wa-contact" target="_blank" rel="noopener" class="cta-wa">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       <span class="wa-label">WhatsApp</span>
     </a>
-    <button onclick="openModal()" class="cta-nav" style="cursor:pointer;border:none;">Soumission</button>
+    <button onclick="openModal()" class="cta-nav" style="cursor:pointer;border:none;" data-i18n="nav-cta">Soumission</button>
   </div>
 </nav>
 
@@ -598,13 +621,13 @@
   <div class="hero-inner">
     <div class="badge">
       <span class="badge-dot"></span>
-      Maroc &amp; Marchés Francophones
+      <span data-i18n="badge">International</span>
     </div>
-    <h1>Votre entreprise mérite<br>une <em>vision en temps réel</em></h1>
-    <p>Amitech accompagne les organisations dans leur transformation opérationnelle grâce à l'intelligence artificielle — du diagnostic à l'activation, sans engagement long terme.</p>
+    <h1 data-i18n-html="hero-h1">Votre entreprise mérite<br>une <em>vision en temps réel</em></h1>
+    <p data-i18n="hero-p">Amitech accompagne les organisations dans leur transformation opérationnelle grâce à l'intelligence artificielle — du diagnostic à l'activation, sans engagement long terme.</p>
     <div class="hero-ctas">
-      <button onclick="openModal()" class="btn-primary" style="cursor:pointer;border:none;">Demander une soumission</button>
-      <a href="#approche" class="btn-secondary">Notre approche →</a>
+      <button onclick="openModal()" class="btn-primary" style="cursor:pointer;border:none;" data-i18n="hero-cta1">Demander une soumission</button>
+      <a href="#approche" class="btn-secondary" data-i18n="hero-cta2">Notre approche →</a>
     </div>
   </div>
 </section>
@@ -791,11 +814,14 @@
         </div>
 
         <div class="calc-field">
-          <label>Devise</label>
-          <select id="c-devise">
+          <label data-i18n="calc-devise-label">Devise</label>
+          <select id="c-devise" data-i18n-opts="c-devise-opts">
             <option value="MAD">MAD — Dirham marocain</option>
             <option value="CAD">CAD — Dollar canadien</option>
             <option value="EUR">EUR — Euro</option>
+            <option value="USD">USD — Dollar américain</option>
+            <option value="SAR">SAR — Riyal saoudien</option>
+            <option value="AED">AED — Dirham émirati</option>
           </select>
         </div>
 
@@ -868,9 +894,9 @@
           Amitech récupère en moyenne <strong>65 % des pertes identifiées</strong> dès les 3 premiers mois d'activation.
         </div>
 
-        <a href="https://wa.me/15147096099?text=Bonjour%20Amitech%2C%20j%27ai%20utilis%C3%A9%20votre%20calculateur%20et%20je%20voudrais%20en%20savoir%20plus." target="_blank" rel="noopener" class="wa-cta" style="justify-content:center;margin-top:0.25rem;">
+        <a href="https://wa.me/15147096099?text=Bonjour%20Amitech%2C%20j%27ai%20utilis%C3%A9%20votre%20calculateur%20et%20je%20voudrais%20en%20savoir%20plus." data-i18n-wa="wa-calc" target="_blank" rel="noopener" class="wa-cta" style="justify-content:center;margin-top:0.25rem;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Discuter de mes résultats
+          <span data-i18n="wa-calc-label">Discuter de mes résultats</span>
         </a>
 
         <p class="calc-disclaimer">Estimation indicative basée sur des moyennes sectorielles. Les résultats réels varient selon votre contexte.</p>
@@ -1036,16 +1062,111 @@
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2026 <strong>Amitech</strong> — Transformation Opérationnelle par l'IA &nbsp;·&nbsp; Maroc &amp; Marchés Francophones &nbsp;·&nbsp; <a href="mailto:amitech_AI@outlook.com">amitech_AI@outlook.com</a></p>
+  <p>© 2026 <strong>Amitech</strong> — <span data-i18n="footer-tagline">Transformation Opérationnelle par l'IA</span> &nbsp;·&nbsp; <span data-i18n="footer-market">International</span> &nbsp;·&nbsp; <a href="mailto:amitech_AI@outlook.com">amitech_AI@outlook.com</a></p>
 </footer>
 
 <script>
+  // ── i18n ──
+  const i18n = {
+    fr: {
+      'meta-title': "Amitech — Transformation Opérationnelle par l'IA",
+      'badge': 'International',
+      'hero-h1': 'Votre entreprise mérite<br>une <em>vision en temps réel</em>',
+      'hero-p': "Amitech accompagne les organisations dans leur transformation opérationnelle grâce à l'intelligence artificielle — du diagnostic à l'activation, sans engagement long terme.",
+      'hero-cta1': 'Demander une soumission',
+      'hero-cta2': 'Notre approche →',
+      'nav-cta': 'Soumission',
+      'footer-tagline': "Transformation Opérationnelle par l'IA",
+      'footer-market': 'International',
+      'wa-contact': 'Bonjour%20Amitech%2C%20je%20souhaite%20obtenir%20une%20soumission.',
+      'wa-calc': 'Bonjour%20Amitech%2C%20j%27ai%20utilis%C3%A9%20votre%20calculateur%20et%20je%20voudrais%20en%20savoir%20plus.',
+      'wa-calc-label': 'Discuter de mes résultats',
+      'c-devise-opts': '<option value="MAD">MAD — Dirham marocain</option><option value="CAD">CAD — Dollar canadien</option><option value="EUR">EUR — Euro</option><option value="USD">USD — Dollar américain</option><option value="SAR">SAR — Riyal saoudien</option><option value="AED">AED — Dirham émirati</option>',
+      'locale': 'fr-FR', 'emp-suffix': ' emp.', 'sal-per-month': '/mois', 'hours-suffix': ' h/an',
+    },
+    en: {
+      'meta-title': "Amitech — AI-Powered Operational Transformation",
+      'badge': 'International',
+      'hero-h1': 'Your business deserves<br>a <em>real-time vision</em>',
+      'hero-p': "Amitech guides organizations through operational transformation powered by AI — from diagnosis to activation, with no long-term commitment.",
+      'hero-cta1': 'Request a Quote',
+      'hero-cta2': 'Our approach →',
+      'nav-cta': 'Get a Quote',
+      'footer-tagline': 'AI-Powered Operational Transformation',
+      'footer-market': 'International',
+      'wa-contact': 'Hello%20Amitech%2C%20I%20would%20like%20to%20get%20a%20quote.',
+      'wa-calc': 'Hello%20Amitech%2C%20I%20used%20your%20calculator%20and%20would%20like%20to%20know%20more.',
+      'wa-calc-label': 'Discuss my results',
+      'c-devise-opts': '<option value="USD">USD — US Dollar</option><option value="CAD">CAD — Canadian Dollar</option><option value="EUR">EUR — Euro</option><option value="MAD">MAD — Moroccan Dirham</option><option value="SAR">SAR — Saudi Riyal</option><option value="AED">AED — UAE Dirham</option>',
+      'locale': 'en-US', 'emp-suffix': ' emp.', 'sal-per-month': '/mo', 'hours-suffix': ' h/yr',
+    },
+    ar: {
+      'meta-title': "أميتك — التحول التشغيلي بالذكاء الاصطناعي",
+      'badge': 'دولي',
+      'hero-h1': 'شركتك تستحق<br><em>رؤية فورية</em>',
+      'hero-p': "أميتك ترافق المنظمات في تحولها التشغيلي بفضل الذكاء الاصطناعي — من التشخيص إلى التفعيل، دون التزام طويل الأمد.",
+      'hero-cta1': 'طلب عرض أسعار',
+      'hero-cta2': '← منهجيتنا',
+      'nav-cta': 'عرض أسعار',
+      'footer-tagline': 'التحول التشغيلي بالذكاء الاصطناعي',
+      'footer-market': 'دولي',
+      'wa-contact': 'مرحباً%20أميتك%2C%20أود%20الحصول%20على%20عرض%20أسعار.',
+      'wa-calc': 'مرحباً%20أميتك%2C%20استخدمت%20الآلة%20الحاسبة%20وأريد%20معرفة%20المزيد.',
+      'wa-calc-label': 'مناقشة نتائجي',
+      'c-devise-opts': '<option value="SAR" selected>SAR — ريال سعودي</option><option value="AED">AED — درهم إماراتي</option><option value="USD">USD — دولار أمريكي</option><option value="MAD">MAD — درهم مغربي</option><option value="EUR">EUR — يورو</option><option value="CAD">CAD — دولار كندي</option>',
+      'locale': 'ar-SA', 'emp-suffix': ' موظف', 'sal-per-month': '/شهر', 'hours-suffix': ' ساعة/سنة',
+    }
+  };
+
+  let currentLang = 'fr';
+
+  function setLang(lang) {
+    if (!i18n[lang]) lang = 'fr';
+    currentLang = lang;
+    const t = i18n[lang];
+    const isRTL = lang === 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+    document.title = t['meta-title'];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (t[k] !== undefined) el.textContent = t[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const k = el.dataset.i18nHtml;
+      if (t[k] !== undefined) el.innerHTML = t[k];
+    });
+    document.querySelectorAll('[data-i18n-opts]').forEach(el => {
+      const k = el.dataset.i18nOpts;
+      if (t[k] !== undefined) { el.innerHTML = t[k]; }
+    });
+    document.querySelectorAll('[data-i18n-wa]').forEach(el => {
+      const k = el.dataset.i18nWa;
+      if (t[k] !== undefined) el.href = 'https://wa.me/15147096099?text=' + t[k];
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    if (isRTL && !document.getElementById('arabic-font')) {
+      const link = document.createElement('link');
+      link.id = 'arabic-font'; link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap';
+      document.head.appendChild(link);
+    }
+    try { localStorage.setItem('amitech-lang', lang); } catch(e) {}
+    try {
+      const url = new URL(window.location);
+      url.searchParams.set('lang', lang);
+      window.history.replaceState({}, '', url);
+    } catch(e) {}
+    compute();
+  }
+
   // ── MODAL ──
   function openModal() {
     const overlay = document.getElementById('modal-overlay');
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
-    // Reset to form view each time
     document.getElementById('modal-form-view').style.display = '';
     document.getElementById('modal-success-view').style.display = 'none';
   }
@@ -1063,8 +1184,6 @@
 
   function submitForm(e) {
     e.preventDefault();
-
-    // Validation
     const required = ['f-prenom','f-nom','f-compagnie','f-email','f-secteur','f-expertise','f-objectifs'];
     let valid = true;
     required.forEach(id => {
@@ -1074,11 +1193,9 @@
     });
     if (!valid) return;
 
-    // Collect checkboxes
     const defis = [...document.querySelectorAll('.form-checks input:checked')]
       .map(cb => '• ' + cb.value).join('\n') || 'Aucun sélectionné';
 
-    // Build email body
     const prenom    = document.getElementById('f-prenom').value.trim();
     const nom       = document.getElementById('f-nom').value.trim();
     const compagnie = document.getElementById('f-compagnie').value.trim();
@@ -1122,46 +1239,41 @@ Envoyé depuis le formulaire Amitech`
     );
 
     window.location.href = `mailto:amitech_AI@outlook.com?subject=${subject}&body=${body}`;
-
-    // Show success
     document.getElementById('modal-form-view').style.display = 'none';
     document.getElementById('modal-success-view').style.display = 'block';
     document.getElementById('success-name').textContent = prenom;
   }
 
-  // ── Salary presets per sector (monthly, MAD base) ──
+  // ── Calculator ──
   const SECTOR_SAL = { construction: 18000, services: 22000, sante: 20000, formation: 14000 };
-
-  // ── Currency conversion (rough fixed rates vs MAD) ──
-  const FX = { MAD: 1, CAD: 0.135, EUR: 0.092 };
-  const SYM = { MAD: 'MAD', CAD: 'CA$', EUR: '€' };
-
-  // ── Waste per problem: hours lost per week per employee ──
+  const FX  = { MAD: 1, CAD: 0.135, EUR: 0.092, USD: 0.1, SAR: 0.377, AED: 0.368 };
+  const SYM = { MAD: 'MAD', CAD: 'CA$', EUR: '€', USD: 'US$', SAR: 'SAR', AED: 'AED' };
   const WASTE_H = { wa: 3, data: 2, dash: 1.5, alert: 2 };
-
-  // ── Amitech recovery rate ──
   const RECOVERY = 0.65;
 
   const $ = id => document.getElementById(id);
 
   function fmt(n, devise) {
-    const sym = SYM[devise];
     const val = Math.round(n * FX[devise]);
-    return val.toLocaleString('fr-FR') + ' ' + sym;
+    const locale = i18n[currentLang].locale;
+    return val.toLocaleString(locale) + ' ' + SYM[devise];
   }
 
   function fmtShort(n, devise) {
     const val = Math.round(n * FX[devise]);
-    if (val >= 1_000_000) return (val / 1_000_000).toFixed(1).replace('.', ',') + ' M ' + SYM[devise];
+    const locale = i18n[currentLang].locale;
+    if (val >= 1_000_000) return (val / 1_000_000).toFixed(1) + ' M ' + SYM[devise];
     if (val >= 1000)      return (val / 1000).toFixed(0) + ' k ' + SYM[devise];
-    return val.toLocaleString('fr-FR') + ' ' + SYM[devise];
+    return val.toLocaleString(locale) + ' ' + SYM[devise];
   }
 
   function compute() {
     const emp    = +$('c-emp').value;
-    const sal    = +$('c-sal').value;          // monthly MAD
+    const sal    = +$('c-sal').value;
     const devise = $('c-devise').value;
-    const hourly = sal / (22 * 8);             // MAD per hour
+    const hourly = sal / (22 * 8);
+    const t      = i18n[currentLang];
+    const locale = t.locale;
 
     const checks = { wa: $('p-wa').checked, data: $('p-data').checked,
                      dash: $('p-dash').checked, alert: $('p-alert').checked };
@@ -1179,10 +1291,9 @@ Envoyé depuis le formulaire Amitech`
 
     const savings = totalCost * RECOVERY;
 
-    // Update display
     $('r-perte').textContent  = totalCost > 0 ? '− ' + fmtShort(totalCost, devise) : '0';
     $('r-saving').textContent = savings  > 0 ? '+ ' + fmtShort(savings,   devise) : '0';
-    $('r-hours').textContent  = Math.round(totalH).toLocaleString('fr-FR') + ' h/an';
+    $('r-hours').textContent  = Math.round(totalH).toLocaleString(locale) + (t['hours-suffix'] || ' h/an');
 
     const na = '—';
     $('b-wa').textContent    = checks.wa    ? fmt(breakdown.wa,    devise) : na;
@@ -1190,25 +1301,31 @@ Envoyé depuis le formulaire Amitech`
     $('b-dash').textContent  = checks.dash  ? fmt(breakdown.dash,  devise) : na;
     $('b-alert').textContent = checks.alert ? fmt(breakdown.alert, devise) : na;
 
-    // Update slider label
-    $('v-emp').textContent = emp + ' emp.';
-    $('v-sal').textContent = sal.toLocaleString('fr-FR') + ' ' + SYM[devise] + '/mois';
+    $('v-emp').textContent = emp + (t['emp-suffix'] || ' emp.');
+    $('v-sal').textContent = sal.toLocaleString(locale) + ' ' + SYM[devise] + (t['sal-per-month'] || '/mois');
   }
 
-  // Preset salary when sector changes
   $('c-secteur').addEventListener('change', () => {
     $('c-sal').value = SECTOR_SAL[$('c-secteur').value];
     compute();
   });
 
-  // Wire all inputs
   ['c-emp','c-sal','c-devise','p-wa','p-data','p-dash','p-alert'].forEach(id => {
     $(id).addEventListener('input', compute);
     $(id).addEventListener('change', compute);
   });
 
-  // Init
-  compute();
+  // ── Init: read ?lang= or localStorage ──
+  (function() {
+    let lang = 'fr';
+    try {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const stored  = localStorage.getItem('amitech-lang');
+      if (urlLang && i18n[urlLang]) lang = urlLang;
+      else if (stored && i18n[stored]) lang = stored;
+    } catch(e) {}
+    setLang(lang);
+  })();
 </script>
 </body>
 </html>
